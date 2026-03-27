@@ -17,7 +17,7 @@ class E2EStack(Stack):
         # 1. DynamoDB Table
         table = dynamodb.Table(
             self, "MyTable",
-            partition_key=dynamodb.AttributeKey(
+            partition_key=dynamodb.Attribute(
                 name="id",
                 type=dynamodb.AttributeType.STRING
             ),
@@ -37,4 +37,4 @@ class E2EStack(Stack):
 
 # ISSUE TO FIX: The Lambda has the env var, but no IAM permission to read/write.
 # TASK: Uncomment the line below or use table.grant_read_write_data(lambda_function)
-# table.grant_read_write_data(lambda_function)
+        table.grant_read_write_data(lambda_function)
